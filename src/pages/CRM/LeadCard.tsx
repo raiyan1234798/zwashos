@@ -1,8 +1,8 @@
 import React from 'react';
 import { useSortable } from '@dnd-kit/sortable';
 import { CSS } from '@dnd-kit/utilities';
-import { Lead } from './index';
-import { MoreHorizontal } from 'lucide-react';
+import type { Lead } from './index';
+import { MoreHorizontal, Mail, Phone } from 'lucide-react';
 import styles from './CRM.module.css';
 
 interface LeadCardProps {
@@ -23,7 +23,12 @@ const LeadCard: React.FC<LeadCardProps> = ({ lead, isOverlay }) => {
   const style = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: isDragging ? 0.5 : 1,
+    opacity: isDragging ? 0.4 : 1,
+  };
+
+  const getInitials = (name: string) => {
+    if (!name) return 'U';
+    return name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
   };
 
   return (
@@ -35,12 +40,27 @@ const LeadCard: React.FC<LeadCardProps> = ({ lead, isOverlay }) => {
       className={`${styles.leadCard} ${isOverlay ? styles.overlayCard : ''}`}
     >
       <div className={styles.cardHeader}>
-        <div className={styles.companyName}>{lead.companyName}</div>
-        <button className={styles.cardMenu}><MoreHorizontal size={14} /></button>
+        <div className={styles.companyInfo}>
+          <div className={styles.companyName}>{lead.companyName}</div>
+          <span className={styles.dealValueBadge}>{lead.dealValue}</span>
+        </div>
+        <button className={styles.cardMenu}><MoreHorizontal size={16} /></button>
       </div>
-      <div className={styles.ownerName}>{lead.ownerName}</div>
+
+      <div className={styles.contactInfo}>
+        <div className={styles.contactItem}>
+          <Mail size={12} className={styles.contactIcon} />
+          <span>{lead.email || 'No email provided'}</span>
+        </div>
+      </div>
+
       <div className={styles.cardFooter}>
-        <span className={styles.dealValue}>{lead.dealValue}</span>
+        <div className={styles.ownerInfo}>
+          <div className={styles.ownerAvatar}>
+            {getInitials(lead.ownerName)}
+          </div>
+          <span className={styles.ownerNameText}>{lead.ownerName || 'Unassigned'}</span>
+        </div>
       </div>
     </div>
   );

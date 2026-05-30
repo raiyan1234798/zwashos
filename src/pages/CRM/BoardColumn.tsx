@@ -1,7 +1,7 @@
 import React from 'react';
 import { useDroppable } from '@dnd-kit/core';
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { Lead } from './index';
+import type { Lead } from './index';
 import LeadCard from './LeadCard';
 import { Plus } from 'lucide-react';
 import styles from './CRM.module.css';
