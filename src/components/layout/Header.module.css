@@ -1,97 +1,229 @@
+/* ============================================================
+   HEADER — White, clean, premium
+   ============================================================ */
+
 .header {
-  height: 60px;
-  background-color: var(--bg-primary);
-  border-bottom: 1px solid var(--border-subtle);
+  height: var(--header-height);
+  background: #ffffff;
+  border-bottom: 1.5px solid var(--border-subtle);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 2rem;
-  position: relative;
-  z-index: 10;
+  padding: 0 1.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  flex-shrink: 0;
+  gap: 1rem;
+  box-shadow: 0 1px 0 var(--border-subtle);
 }
 
+/* Left */
 .leftSection {
   display: flex;
   align-items: center;
-  gap: 1rem;
-}
-
-.pageTitle {
-  font-size: 1.125rem;
-  font-weight: 600;
-  color: var(--text-primary);
-}
-
-.searchBar {
-  display: flex;
-  align-items: center;
-  background-color: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 0.375rem 0.75rem;
-  width: 300px;
-  gap: 0.5rem;
-  color: var(--text-tertiary);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.searchBar:hover {
-  background-color: var(--bg-tertiary);
-  border-color: var(--border-strong);
-}
-
-.searchPlaceholder {
-  font-size: 0.875rem;
+  gap: 0.875rem;
+  min-width: 0;
   flex: 1;
 }
 
-.searchShortcut {
-  font-size: 0.75rem;
-  background-color: var(--bg-primary);
-  padding: 0.125rem 0.375rem;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--border-subtle);
+.mobileMenuBtn {
+  display: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
   color: var(--text-secondary);
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+.mobileMenuBtn:hover {
+  background: var(--accent-muted);
+  color: var(--accent);
+  border-color: var(--accent);
 }
 
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.pageTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  color: var(--text-tertiary);
+}
+.breadcrumb span { color: var(--text-secondary); }
+
+/* Search */
+.searchBar {
+  display: flex;
+  align-items: center;
+  background: var(--bg-secondary);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: var(--radius-full);
+  padding: 0.4rem 0.875rem;
+  width: 260px;
+  gap: 0.5rem;
+  color: var(--text-tertiary);
+  cursor: pointer;
+  transition: var(--transition-base);
+  flex-shrink: 0;
+}
+
+.searchBar:hover {
+  border-color: var(--accent);
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--accent-muted);
+}
+
+.searchIcon    { color: var(--text-tertiary); flex-shrink: 0; }
+.searchPlaceholder { font-size: 0.8125rem; flex: 1; color: var(--text-tertiary); }
+.searchShortcut {
+  font-size: 0.6875rem;
+  background: #fff;
+  border: 1px solid var(--border-strong);
+  color: var(--text-tertiary);
+  padding: 0.1rem 0.375rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+}
+
+/* Right */
 .rightSection {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.375rem;
+  flex-shrink: 0;
 }
 
-.iconButton {
-  width: 2.25rem;
-  height: 2.25rem;
+.iconBtn {
+  width: 2.125rem;
+  height: 2.125rem;
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: var(--radius-md);
   color: var(--text-secondary);
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: var(--transition-fast);
+  position: relative;
+  background: transparent;
+}
+.iconBtn:hover {
+  background: var(--bg-secondary);
+  color: var(--accent);
 }
 
-.iconButton:hover {
-  background-color: var(--bg-secondary);
-  color: var(--text-primary);
+/* Notification badge */
+.notifBadge { position: relative; }
+
+.notifDot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  background: #ef4444;
+  border-radius: 50%;
+  border: 2px solid #fff;
+  animation: pulse 2s infinite;
+}
+
+/* Live indicator */
+.liveIndicator {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--success-muted);
+  border: 1px solid rgba(16,185,129,0.2);
+  border-radius: var(--radius-full);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--success);
+  letter-spacing: 0.03em;
+}
+.liveDot {
+  width: 6px;
+  height: 6px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: pulse 1.5s infinite;
+}
+
+/* Header avatar */
+.headerAvatar {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--blue-400));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #fff;
+  cursor: pointer;
+  transition: var(--transition-fast);
+  box-shadow: 0 0 0 2px transparent;
+  flex-shrink: 0;
+  margin-left: 0.25rem;
+}
+.headerAvatar:hover {
+  box-shadow: 0 0 0 2.5px var(--accent), 0 0 0 4px var(--accent-muted);
   transform: scale(1.05);
 }
 
-.mobileMenuBtn {
-  display: none;
+/* Divider */
+.headerDivider {
+  width: 1px;
+  height: 1.5rem;
+  background: var(--border-subtle);
+  margin: 0 0.25rem;
 }
 
+/* ── Theme toggle ── */
+.themeToggle {
+  width: 2.125rem;
+  height: 2.125rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-md);
+  color: var(--text-secondary);
+  transition: var(--transition-fast);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+}
+.themeToggle:hover { background: var(--accent-muted); color: var(--accent); }
+
 @media (max-width: 768px) {
-  .mobileMenuBtn {
-    display: flex;
-  }
-  
-  .header {
-    padding: 0 1rem;
-  }
-  
-  .searchBar {
-    width: 200px;
-  }
+  .mobileMenuBtn { display: flex; }
+  .header { padding: 0 0.875rem; gap: 0.625rem; }
+  .searchBar { width: 160px; }
+  .headerDivider { display: none; }
+  .liveIndicator { display: none; }
+}
+
+@media (max-width: 480px) {
+  .searchBar { display: none; }
+  .pageTitle { font-size: 0.9375rem; }
 }

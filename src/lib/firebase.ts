@@ -1,8 +1,8 @@
 import { initializeApp } from 'firebase/app';
 import { getAuth } from 'firebase/auth';
 import { getFirestore } from 'firebase/firestore';
+import { getStorage } from 'firebase/storage';
 
-// Your web app's Firebase configuration
 const firebaseConfig = {
   apiKey: "AIzaSyDWa5cssihjt5BOefvGpUro0fpXd9XdaxI",
   authDomain: "zwashos.firebaseapp.com",
@@ -15,4 +15,18 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const auth = getAuth(app);
-export const db = getFirestore(app);
+export const db   = getFirestore(app);
+export const storage = getStorage(app);
+
+/* ── Firestore collection paths ── */
+export const COLLECTIONS = {
+  USERS:    'users',
+  LEADS:    'leads',
+  CLIENTS:  'clients',
+  PROJECTS: 'projects',
+  MEETINGS: 'meetings',
+  INVOICES: 'invoices',
+  TICKETS:  'tickets',
+  MESSAGES: 'messages',
+  WIKI:     'wiki_articles',
+} as const;

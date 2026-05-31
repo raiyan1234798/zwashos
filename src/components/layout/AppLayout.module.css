@@ -3,7 +3,7 @@
   height: 100vh;
   width: 100vw;
   overflow: hidden;
-  background-color: var(--bg-primary);
+  background: var(--bg-secondary);
 }
 
 .mainContent {
@@ -12,12 +12,28 @@
   flex-direction: column;
   height: 100vh;
   overflow: hidden;
-  position: relative;
+  min-width: 0;
 }
 
 .pageContainer {
   flex: 1;
   overflow-y: auto;
-  padding: 2rem;
-  background-color: var(--bg-primary);
+  overflow-x: hidden;
+  padding: 1.5rem;
+  background: var(--bg-secondary);
+}
+
+/* Mobile: sidebar is overlay, bottom nav shows */
+@media (max-width: 768px) {
+  .pageContainer {
+    padding: 1rem;
+    padding-bottom: calc(var(--mobile-nav-height) + 1rem);
+  }
+}
+
+@media (max-width: 480px) {
+  .pageContainer {
+    padding: 0.75rem;
+    padding-bottom: calc(var(--mobile-nav-height) + 0.75rem);
+  }
 }

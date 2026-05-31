@@ -7,7 +7,7 @@ import { Plus } from 'lucide-react';
 import styles from './CRM.module.css';
 
 interface BoardColumnProps {
-  column: { id: string; title: string };
+  column: { id: string; title: string; color: string };
   leads: Lead[];
   onAdd: () => void;
 }
@@ -21,10 +21,11 @@ const BoardColumn: React.FC<BoardColumnProps> = ({ column, leads, onAdd }) => {
     <div className={styles.columnWrapper}>
       <div className={styles.columnHeader}>
         <div className={styles.columnTitle}>
+          <span className={styles.columnColorDot} style={{ background: column.color }} />
           {column.title}
           <span className={styles.leadCount}>{leads.length}</span>
         </div>
-        <button className={styles.addBtn} onClick={onAdd}><Plus size={14} /></button>
+        <button className={styles.addBtn} onClick={onAdd}><Plus size={13} /></button>
       </div>
       
       <div 
